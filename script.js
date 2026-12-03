@@ -48,7 +48,7 @@ request.addEventListener('readystatechange', () => {
 
 
 //Vid #3
-
+/*
 const request = new XMLHttpRequest();  //request sent to browser to get data
 
 request.addEventListener('readystatechange', () => {
@@ -62,5 +62,45 @@ request.addEventListener('readystatechange', () => {
 
 request.open('GET', 'https://jsonplaceholder.typicode.com/todoss/'); //if endpoint is wrong, request will come back as error code; no access to response
 request.send();
+*/
 //status codes(100s, 200s, 300s, 400s, 500s)
+//END
+
+
+//Vid #4
+
+const getTodos = (callback) => {
+    const request = new XMLHttpRequest();  
+
+request.addEventListener('readystatechange', () => {
+    if(request.readyState === 4 && request.status === 200) { 
+        callback(undefined, request.responseText); //first argument is error, second is data
+    } else if(request.readyState === 4) {
+        callback('could not fetch data', undefined);
+    }
+});
+
+request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
+request.send();
+};
+
+console.log(1);
+console.log(2);
+
+getTodos((err, data) => {
+    console.log('callback fired');
+    if(err) {
+        console.log(err);
+    } else {
+        console.log(data);
+    }
+});
+
+//start process and then finish later (at the end/bottom of console)
+
+
+console.log(3);
+console.log(4);
+
+
 //END
