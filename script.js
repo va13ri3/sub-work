@@ -27,7 +27,7 @@ used to get data from another server.
 Make requests to api endpoints
 Ex: Spotify
 */
-
+/*
 const request = new XMLHttpRequest();  //request sent to browser to get data
 
 request.addEventListener('readystatechange', () => {
@@ -36,11 +36,31 @@ request.addEventListener('readystatechange', () => {
         console.log(request.responseText);
     }
 });
-
-request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
+*/
+//request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
 //takes two arguments. 1st is a string (' ') -> request we want to make 
 //2nd is endpoint where we want to get data from ('url')
 
-request.send(); //sends the request to the server
+//request.send(); //sends the request to the server
 //END
 
+
+
+
+//Vid #3
+
+const request = new XMLHttpRequest();  //request sent to browser to get data
+
+request.addEventListener('readystatechange', () => {
+    // console.log(request, request.readyState); 
+    if(request.readyState === 4 && request.status === 200) { //if request is successful, status code will be 200
+        console.log(request.responseText);
+    } else if(request.readyState === 4) {
+        console.log('could not fetch the data');
+    }
+});
+
+request.open('GET', 'https://jsonplaceholder.typicode.com/todoss/'); //if endpoint is wrong, request will come back as error code; no access to response
+request.send();
+//status codes(100s, 200s, 300s, 400s, 500s)
+//END
