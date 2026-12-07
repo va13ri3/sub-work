@@ -4,7 +4,7 @@
 // console.log("line two");
 // console.log("line three");
 
-//can only run one at a time (has to runline one before line two)
+//can only run one at a time (has to runline one before line two) syncrhonous
 /*
 console.log(1);
 console.log(2);
@@ -23,7 +23,7 @@ by firing the callback function
 
 //Vid #2
 /*
-used to get data from another server.
+XMLHttpRequest() is used to get data from another server.
 Make requests to api endpoints
 Ex: Spotify
 */
@@ -69,18 +69,59 @@ request.send();
 
 //Vid #4
 
+// const getTodos = (callback) => {
+//     const request = new XMLHttpRequest();  
+
+// request.addEventListener('readystatechange', () => {
+//     if(request.readyState === 4 && request.status === 200) { 
+//         callback(undefined, request.responseText); //first argument is error, second is data
+//     } else if(request.readyState === 4) {
+//         callback('could not fetch data', undefined);
+//     }
+// });
+
+// request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
+// request.send();
+// };
+
+// console.log(1);
+// console.log(2);
+
+// getTodos((err, data) => {
+//     console.log('callback fired');
+//     if(err) {
+//         console.log(err);
+//     } else {
+//         console.log(data);
+//     }
+// });
+
+//start process and then finish later (at the end/bottom of console)
+
+
+// console.log(3);
+// console.log(4);
+
+
+//END
+
+
+//Vid #5
+//looks like strings
+
 const getTodos = (callback) => {
     const request = new XMLHttpRequest();  
 
 request.addEventListener('readystatechange', () => {
     if(request.readyState === 4 && request.status === 200) { 
-        callback(undefined, request.responseText); //first argument is error, second is data
-    } else if(request.readyState === 4) {
+        const data = JSON.parse(request.responseText); //takes in adjacent string and then converts it into javascript objects that can be easily used
+        //data turns into an array of objects
+        callback(undefined, data); 
         callback('could not fetch data', undefined);
     }
 });
 
-request.open('GET', 'https://jsonplaceholder.typicode.com/todos/');
+request.open('GET', 'todos.json');
 request.send();
 };
 
@@ -92,15 +133,8 @@ getTodos((err, data) => {
     if(err) {
         console.log(err);
     } else {
-        console.log(data);
+        console.log(data);  //array of javascript objects
     }
 });
 
-//start process and then finish later (at the end/bottom of console)
-
-
-console.log(3);
-console.log(4);
-
-
-//END
+//all keys have to go in double quotes in JSON files
